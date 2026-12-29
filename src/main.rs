@@ -1,5 +1,8 @@
 mod block;
+mod chunk;
+
 use block::Block;
+use chunk::Chunk;
 
 use bevy::prelude::*;
 
