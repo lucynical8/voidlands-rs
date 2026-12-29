@@ -4,12 +4,25 @@ use bevy::{
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Face {
-    Top,
-    Bottom,
-    Left,
-    Right,
     Front,
     Back,
+    Left,
+    Right,
+    Top,
+    Bottom,
+}
+
+impl Face {
+    pub fn normal(self) -> Vec3 {
+        match self {
+            Face::Front => Vec3::Z,
+            Face::Back => Vec3::NEG_Z,
+            Face::Left => Vec3::NEG_X,
+            Face::Right => Vec3::X,
+            Face::Top => Vec3::Y,
+            Face::Bottom => Vec3::NEG_Y,
+        }
+    }
 }
 
 #[derive(Default)]
