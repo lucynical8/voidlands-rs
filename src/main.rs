@@ -7,6 +7,9 @@ fn main() {
         .run();
 }
 
-fn setup() {
-    println!("hello from voidlands");
+fn setup(mut commands: Commands) {
+    commands.spawn((
+        Camera3d::default(),
+        Transform::from_xyz(3.0, 3.0, 3.0).looking_at(Vec3::ZERO, Vec3::Y),
+    ));
 }
