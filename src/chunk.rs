@@ -10,4 +10,17 @@ impl Chunk {
             blocks: [Block::Air; 4096],
         }
     }
+
+    pub fn get_block(&self, x: usize, y: usize, z: usize) -> Block {
+        self.blocks[Self::index(x, y, z)]
+    }
+
+    pub fn set_block(&mut self, x: usize, y: usize, z: usize, block: Block) {
+        self.blocks[Self::index(x, y, z)] = block;
+    }
+
+    fn index(x: usize, y: usize, z: usize) -> usize {
+        assert!(x < 16 && y < 16 && z < 16);
+        x + z * 16 + y * 256
+    }
 }
