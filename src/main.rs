@@ -76,7 +76,7 @@ fn handle_cursor(
 }
 
 fn rotate_camera(
-    mut camera: Query<&mut Transform, With<Camera3d>>,
+    mut transform: Single<&mut Transform, With<Camera3d>>,
     mouse: Res<AccumulatedMouseMotion>,
     cursor: Single<&CursorOptions>,
 ) {
@@ -89,55 +89,51 @@ fn rotate_camera(
         return;
     }
 
-    for mut transform in &mut camera {
-        let (yaw, pitch, _) = transform.rotation.to_euler(EulerRot::YXZ);
+    let (yaw, pitch, _) = transform.rotation.to_euler(EulerRot::YXZ);
 
-        let yaw = yaw - delta.x * 0.0035;
-        let pitch = pitch - delta.y * 0.0035;
-        let pitch = pitch.clamp(-1.55, 1.55);
+    let yaw = yaw - delta.x * 0.0035;
+    let pitch = pitch - delta.y * 0.0035;
+    let pitch = pitch.clamp(-1.55, 1.55);
 
-        transform.rotation = Quat::from_euler(EulerRot::YXZ, yaw, pitch, 0.0);
-    }
+    transform.rotation = Quat::from_euler(EulerRot::YXZ, yaw, pitch, 0.0);
 }
 
 fn move_camera(
-    mut camera: Query<&mut Transform, With<Camera3d>>,
+    mut transform: Single<&mut Transform, With<Camera3d>>,
     keyboard: Res<ButtonInput<KeyCode>>,
     time: Res<Time>,
 ) {
-    for mut transform in &mut camera {
-        let mut direction = Vec3::ZERO;
+    let mut direction = Vec3::ZERO;
 
-        let mut forward = *transform.forward();
-        forward.y = 0.0;
-        let forward = forward.normalize_or_zero();
+    let mut forward = *transform.forward();
+    forward.y = 0.0;
+    let forward = forward.normalize_or_zero();
 
-        let mut right = *transform.right();
-        right.y = 0.0;
-        let right = right.normalize_or_zero();
+    let mut right = *transform.right();
+    right.y = 0.0;
+    let right = right.normalize_or_zero();
 
-        if keyboard.pressed(KeyCode::KeyW) {
-            direction += forward;
-        }
-        if keyboard.pressed(KeyCode::KeyS) {
-            direction -= forward;
-        }
-        if keyboard.pressed(KeyCode::KeyA) {
-            direction -= right;
-        }
-        if keyboard.pressed(KeyCode::KeyD) {
-            direction += right;
-        }
-        if keyboard.pressed(KeyCode::Space) {
-            direction += Vec3::Y;
-        }
-        if keyboard.pressed(KeyCode::ShiftLeft) {
-            direction -= Vec3::Y;
-        }
-        if direction == Vec3::ZERO {
-            continue;
-        }
-
-        transform.translation += direction.normalize_or_zero() * time.delta_secs() * 5.0;
+    if keyboard.pressed(KeyCode::KeyW) {
+        direction += forward;
     }
+    if keyboard.pressed(KeyCode::KeyS) {
+        direction -= forward;
+    }
+    if keyboard.pressed(KeyCode::KeyA) {
+        direction -= right;
+    }
+    if keyboard.pressed(KeyCode::KeyD) {
+        direction += right;
+    }
+    if keyboard.pressed(KeyCode::Space) {
+        direction += Vec3::Y;
+    }
+    if keyboard.pressed(KeyCode::ShiftLeft) {
+        direction -= Vec3::Y;
+    }
+    if direction == Vec3::ZERO {
+        return;
+    }
+
+    transform.translation += direction.normalize() * time.delta_secs() * 5.0;
 }
