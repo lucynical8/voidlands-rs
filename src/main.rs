@@ -4,6 +4,7 @@ fn main() {
     App::new()
         .add_plugins(DefaultPlugins)
         .add_systems(Startup, setup)
+        .add_systems(Update, move_camera)
         .run();
 }
 
@@ -24,4 +25,11 @@ fn setup(
     ));
 
     commands.spawn((PointLight::default(), Transform::from_xyz(4.0, 8.0, 2.0)));
+}
+
+fn move_camera(
+    mut camera: Query<&mut Transform, With<Camera3d>>,
+    keyboard: Res<ButtonInput<KeyCode>>,
+    time: Res<Time>,
+) {
 }
