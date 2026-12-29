@@ -46,7 +46,27 @@ fn handle_cursor(
     }
 }
 
-fn rotate_camera() {}
+fn rotate_camera(
+    mut camera: Query<&mut Transform, With<Camera3d>>,
+    mouse: Res<AccumulatedMouseMotion>,
+    cursor: Single<&CursorOptions>,
+) {
+    if cursor.grab_mode != CursorGrabMode::Locked {
+        return;
+    }
+
+    let delta = mouse.delta;
+
+    for mut transform in &mut camera {
+        let (yaw, pitch, _) = transform.rotation.to_euler(EulerRot::YXZ);
+
+        let yaw = yaw - delta.x * 0.003;
+        let pitch = pitch - delta.y * 0.003;
+        let pitch = pitch.clamp(-1.55, 1.55);
+
+        transform.rotation = Quat::from_euler(EulerRot::YXZ, yaw, pitch, 0.0);
+    }
+}
 
 fn move_camera(
     mut camera: Query<&mut Transform, With<Camera3d>>,
