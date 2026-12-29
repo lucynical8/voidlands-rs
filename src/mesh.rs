@@ -2,6 +2,9 @@ use bevy::{
     asset::RenderAssetUsages, mesh::Indices, prelude::*, render::render_resource::PrimitiveTopology,
 };
 
+use crate::block::Block;
+use crate::chunk::Chunk;
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Face {
     Front,
@@ -117,15 +120,39 @@ impl MeshData {
     }
 }
 
-pub fn create_cube() -> Mesh {
+pub fn create_chunk_mesh(chunk: &Chunk) -> Mesh {
     let mut data = MeshData::default();
 
-    data.add_face(Vec3::ZERO, Face::Front);
-    data.add_face(Vec3::ZERO, Face::Back);
-    data.add_face(Vec3::ZERO, Face::Left);
-    data.add_face(Vec3::ZERO, Face::Right);
-    data.add_face(Vec3::ZERO, Face::Top);
-    data.add_face(Vec3::ZERO, Face::Bottom);
+    for y in 0..16 {
+        for z in 0..16 {
+            for x in 0..16 {
+                let block = chunk.get_block(x, y, z);
+                if block == Block::Air {
+                    continue;
+                }
 
+                let position = Vec3::new(x as f32, y as f32, z as f32);
+
+                if z == 15 || chunk.get_block(x, y, z + 1).is_trans() {
+                    data.add_face(position, Face::Front);
+                }
+                if z == 0 || chunk.get_block(x, y, z - 1).is_trans() {
+                    data.add_face(position, Face::Back);
+                }
+                if x == 0 || chunk.get_block(x - 1, y, z).is_trans() {
+                    data.add_face(position, Face::Left);
+                }
+                if x == 15 || chunk.get_block(x + 1, y, z).is_trans() {
+                    data.add_face(position, Face::Right);
+                }
+                if y == 15 || chunk.get_block(x, y + 1, z).is_trans() {
+                    data.add_face(position, Face::Top);
+                }
+                if y == 0 || chunk.get_block(x, y - 1, z).is_trans() {
+                    data.add_face(position, Face::Bottom);
+                }
+            }
+        }
+    }
     data.build()
 }
