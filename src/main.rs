@@ -4,7 +4,7 @@ fn main() {
     App::new()
         .add_plugins(DefaultPlugins)
         .add_systems(Startup, setup)
-        .add_systems(Update, move_camera)
+        .add_systems(Update, (handle_cursor, rotate_camera, move_camera).chain())
         .run();
 }
 
@@ -26,6 +26,13 @@ fn setup(
 
     commands.spawn((PointLight::default(), Transform::from_xyz(4.0, 8.0, 2.0)));
 }
+
+use bevy::input::mouse::AccumulatedMouseMotion;
+use bevy::window::{CursorGrabMode, CursorOptions};
+
+fn handle_cursor() {}
+
+fn rotate_camera() {}
 
 fn move_camera(
     mut camera: Query<&mut Transform, With<Camera3d>>,
