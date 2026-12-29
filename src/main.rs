@@ -85,6 +85,9 @@ fn rotate_camera(
     }
 
     let delta = mouse.delta;
+    if delta == Vec2::ZERO {
+        return;
+    }
 
     for mut transform in &mut camera {
         let (yaw, pitch, _) = transform.rotation.to_euler(EulerRot::YXZ);
@@ -130,6 +133,9 @@ fn move_camera(
         }
         if keyboard.pressed(KeyCode::ShiftLeft) {
             direction -= Vec3::Y;
+        }
+        if direction == Vec3::ZERO {
+            continue;
         }
 
         transform.translation += direction.normalize_or_zero() * time.delta_secs() * 5.0;
