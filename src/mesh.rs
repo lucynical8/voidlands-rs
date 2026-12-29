@@ -76,6 +76,35 @@ pub struct MeshData {
 }
 
 impl MeshData {
+    pub fn add_face(&mut self, position: Vec3, face: Face) {
+        let index = self.positions.len() as u32;
+
+        for vertex in face.vertices() {
+            let vertex = Vec3::from_array(vertex) + position;
+
+            self.positions.push(vertex.to_array());
+            self.normals.push(face.normal().to_array());
+        }
+
+        #[rustfmt::skip]
+        self.uvs.extend([
+            [0.0, 1.0],
+            [1.0, 1.0],
+            [1.0, 0.0],
+            [0.0, 0.0],
+        ]);
+
+        #[rustfmt::skip]
+        self.indices.extend([
+            index,
+            index + 1,
+            index + 2,
+            index,
+            index + 2,
+            index + 3,
+        ]);
+    }
+
     pub fn build(self) -> Mesh {
         Mesh::new(
             PrimitiveTopology::TriangleList,
