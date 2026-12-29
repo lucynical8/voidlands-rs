@@ -1,3 +1,5 @@
+#![allow(unused)]
+
 mod block;
 mod chunk;
 
@@ -33,6 +35,11 @@ fn setup(
     mut materials: ResMut<Assets<StandardMaterial>>,
     asset_server: Res<AssetServer>,
 ) {
+    let mut chunk = Chunk::new();
+    chunk.set_block(5, 10, 3, Block::Stone);
+    println!("{:?}", chunk.get_block(5, 10, 3));
+    println!("{:?}", chunk.get_block(0, 0, 0));
+
     commands.spawn((
         Camera3d::default(),
         Projection::Perspective(PerspectiveProjection {
