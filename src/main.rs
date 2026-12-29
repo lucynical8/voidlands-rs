@@ -1,8 +1,21 @@
 use bevy::prelude::*;
 
+use bevy::dev_tools::fps_overlay::{FpsOverlayConfig, FpsOverlayPlugin, FrameTimeGraphConfig};
+
 fn main() {
     App::new()
         .add_plugins(DefaultPlugins.set(ImagePlugin::default_nearest()))
+        .add_plugins(FpsOverlayPlugin {
+            config: FpsOverlayConfig {
+                text_color: Color::WHITE,
+                text_config: TextFont::from_font_size(18.0),
+                frame_time_graph_config: FrameTimeGraphConfig {
+                    enabled: false,
+                    ..default()
+                },
+                ..default()
+            },
+        })
         .add_systems(Update, (handle_cursor, rotate_camera, move_camera).chain())
         .add_systems(Startup, setup)
         .run();
