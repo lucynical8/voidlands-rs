@@ -22,4 +22,6 @@ fn setup(
         MeshMaterial3d(materials.add(Color::srgb(0.1, 0.2, 0.9))),
         Transform::from_xyz(0.0, 0.0, 0.0),
     ));
+
+    commands.spawn((PointLight::default(), Transform::from_xyz(4.0, 8.0, 2.0)));
 }
