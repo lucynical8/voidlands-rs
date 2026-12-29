@@ -117,33 +117,15 @@ impl MeshData {
     }
 }
 
-pub fn create_face() -> Mesh {
-    #[rustfmt::skip]
-    let positions = vec![
-        [-0.5, -0.5, 0.0],
-        [ 0.5, -0.5, 0.0],
-        [ 0.5,  0.5, 0.0],
-        [-0.5,  0.5, 0.0],
-    ];
+pub fn create_cube() -> Mesh {
+    let mut data = MeshData::default();
 
-    let normals = vec![[0.0, 0.0, 1.0]; 4];
+    data.add_face(Vec3::ZERO, Face::Front);
+    data.add_face(Vec3::ZERO, Face::Back);
+    data.add_face(Vec3::ZERO, Face::Left);
+    data.add_face(Vec3::ZERO, Face::Right);
+    data.add_face(Vec3::ZERO, Face::Top);
+    data.add_face(Vec3::ZERO, Face::Bottom);
 
-    #[rustfmt::skip]
-    let uvs = vec![
-        [0.0, 1.0],
-        [1.0, 1.0],
-        [1.0, 0.0],
-        [0.0, 0.0],
-    ];
-
-    let indices = vec![0, 1, 2, 0, 2, 3];
-
-    Mesh::new(
-        PrimitiveTopology::TriangleList,
-        RenderAssetUsages::default(),
-    )
-    .with_inserted_attribute(Mesh::ATTRIBUTE_POSITION, positions)
-    .with_inserted_attribute(Mesh::ATTRIBUTE_NORMAL, normals)
-    .with_inserted_attribute(Mesh::ATTRIBUTE_UV_0, uvs)
-    .with_inserted_indices(Indices::U32(indices))
+    data.build()
 }

@@ -68,7 +68,7 @@ fn setup(
     }
 
     commands.spawn((
-        Mesh3d(meshes.add(mesh::create_face())),
+        Mesh3d(meshes.add(mesh::create_cube())),
         MeshMaterial3d(dirt.clone()),
         Transform::from_xyz(0.0, 0.0, 0.0),
     ));
