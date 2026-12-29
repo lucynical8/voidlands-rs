@@ -22,11 +22,15 @@ fn setup(
         Transform::from_xyz(3.0, 3.0, 3.0).looking_at(Vec3::ZERO, Vec3::Y),
     ));
 
-    commands.spawn((
-        Mesh3d(meshes.add(Cuboid::new(1.0, 1.0, 1.0))),
-        MeshMaterial3d(materials.add(Color::srgb(0.1, 0.2, 0.9))),
-        Transform::from_xyz(0.0, 0.0, 0.0),
-    ));
+    for x in -10..=10 {
+        for z in -10..=10 {
+            commands.spawn((
+                Mesh3d(meshes.add(Cuboid::new(1.0, 1.0, 1.0))),
+                MeshMaterial3d(materials.add(Color::srgb(0.1, 0.2, 0.9))),
+                Transform::from_xyz(x as f32, -1.0, z as f32),
+            ));
+        }
+    }
 
     commands.spawn((PointLight::default(), Transform::from_xyz(4.0, 8.0, 2.0)));
 }
