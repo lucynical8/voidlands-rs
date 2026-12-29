@@ -1,3 +1,6 @@
+mod block;
+use block::Block;
+
 use bevy::prelude::*;
 
 use bevy::dev_tools::fps_overlay::{FpsOverlayConfig, FpsOverlayPlugin, FrameTimeGraphConfig};
