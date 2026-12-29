@@ -67,6 +67,12 @@ fn setup(
         }
     }
 
+    commands.spawn((
+        Mesh3d(meshes.add(mesh::create_face())),
+        MeshMaterial3d(dirt.clone()),
+        Transform::from_xyz(0.0, 0.0, 0.0),
+    ));
+
     commands.spawn((PointLight::default(), Transform::from_xyz(4.0, 8.0, 2.0)));
 }
 
