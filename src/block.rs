@@ -7,6 +7,14 @@ pub enum Block {
     Stone,
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum BlockTexture {
+    Dirt,
+    GrassTop,
+    GrassSide,
+    Stone,
+}
+
 impl Block {
     pub fn is_solid(self) -> bool {
         match self {
