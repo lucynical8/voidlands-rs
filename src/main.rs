@@ -68,8 +68,8 @@ fn rotate_camera(
     for mut transform in &mut camera {
         let (yaw, pitch, _) = transform.rotation.to_euler(EulerRot::YXZ);
 
-        let yaw = yaw - delta.x * 0.003;
-        let pitch = pitch - delta.y * 0.003;
+        let yaw = yaw - delta.x * 0.0035;
+        let pitch = pitch - delta.y * 0.0035;
         let pitch = pitch.clamp(-1.55, 1.55);
 
         transform.rotation = Quat::from_euler(EulerRot::YXZ, yaw, pitch, 0.0);
