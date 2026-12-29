@@ -2,6 +2,7 @@
 
 mod block;
 mod chunk;
+mod mesh;
 
 use block::Block;
 use chunk::Chunk;
