@@ -1,8 +1,8 @@
 #[derive(Default, Debug, Clone, Copy, PartialEq, Eq)]
+#[rustfmt::skip]
 pub enum Block {
     #[default]
-    Air,
-    Dirt,
+    Air, Dirt,
     Grass,
     Stone,
 }
