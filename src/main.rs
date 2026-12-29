@@ -36,11 +36,6 @@ fn setup(
     mut materials: ResMut<Assets<StandardMaterial>>,
     asset_server: Res<AssetServer>,
 ) {
-    let mut chunk = Chunk::new();
-    chunk.set_block(5, 10, 3, Block::Stone);
-    println!("{:?}", chunk.get_block(5, 10, 3));
-    println!("{:?}", chunk.get_block(0, 0, 0));
-
     commands.spawn((
         Camera3d::default(),
         Projection::Perspective(PerspectiveProjection {
@@ -50,27 +45,27 @@ fn setup(
         Transform::from_xyz(3.0, 3.0, 3.0).looking_at(Vec3::ZERO, Vec3::Y),
     ));
 
-    let block = meshes.add(Cuboid::new(1.0, 1.0, 1.0));
+    let mut chunk = Chunk::new();
+
+    for y in 0..4 {
+        for z in 0..16 {
+            for x in 0..16 {
+                chunk.set_block(x, y, z, Block::Dirt);
+            }
+        }
+    }
 
     let dirt = materials.add(StandardMaterial {
         base_color_texture: Some(asset_server.load("textures/blocks/dirt.png")),
         ..default()
     });
 
-    for x in -10..=10 {
-        for z in -10..=10 {
-            commands.spawn((
-                Mesh3d(block.clone()),
-                MeshMaterial3d(dirt.clone()),
-                Transform::from_xyz(x as f32, -1.0, z as f32),
-            ));
-        }
-    }
+    let mesh = mesh::create_chunk_mesh(&chunk);
 
     commands.spawn((
-        Mesh3d(meshes.add(mesh::create_cube())),
-        MeshMaterial3d(dirt.clone()),
-        Transform::from_xyz(0.0, 0.0, 0.0),
+        Mesh3d(meshes.add(mesh)),
+        MeshMaterial3d(dirt),
+        Transform::from_xyz(-8.0, -4.0, -8.0),
     ));
 
     commands.spawn((PointLight::default(), Transform::from_xyz(4.0, 8.0, 2.0)));
