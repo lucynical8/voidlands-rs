@@ -2,9 +2,9 @@ use bevy::prelude::*;
 
 fn main() {
     App::new()
-        .add_plugins(DefaultPlugins)
-        .add_systems(Startup, setup)
+        .add_plugins(DefaultPlugins.set(ImagePlugin::default_nearest()))
         .add_systems(Update, (handle_cursor, rotate_camera, move_camera).chain())
+        .add_systems(Startup, setup)
         .run();
 }
 
@@ -12,6 +12,7 @@ fn setup(
     mut commands: Commands,
     mut meshes: ResMut<Assets<Mesh>>,
     mut materials: ResMut<Assets<StandardMaterial>>,
+    asset_server: Res<AssetServer>,
 ) {
     commands.spawn((
         Camera3d::default(),
@@ -22,11 +23,18 @@ fn setup(
         Transform::from_xyz(3.0, 3.0, 3.0).looking_at(Vec3::ZERO, Vec3::Y),
     ));
 
+    let block = meshes.add(Cuboid::new(1.0, 1.0, 1.0));
+
+    let dirt = materials.add(StandardMaterial {
+        base_color_texture: Some(asset_server.load("textures/blocks/dirt.png")),
+        ..default()
+    });
+
     for x in -10..=10 {
         for z in -10..=10 {
             commands.spawn((
-                Mesh3d(meshes.add(Cuboid::new(1.0, 1.0, 1.0))),
-                MeshMaterial3d(materials.add(Color::srgb(0.1, 0.2, 0.9))),
+                Mesh3d(block.clone()),
+                MeshMaterial3d(dirt.clone()),
                 Transform::from_xyz(x as f32, -1.0, z as f32),
             ));
         }
