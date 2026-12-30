@@ -37,7 +37,7 @@ fn setup(
         }),
     ));
 
-    let dirt = materials.add(StandardMaterial {
+    let dirt_material = materials.add(StandardMaterial {
         base_color_texture: Some(asset_server.load("textures/blocks/dirt.png")),
         ..default()
     });
@@ -56,7 +56,7 @@ fn setup(
 
     commands.spawn((
         Mesh3d(meshes.add(mesh)),
-        MeshMaterial3d(dirt),
+        MeshMaterial3d(dirt_material),
         Transform::from_xyz(-8.0, -4.0, -8.0),
     ));
 
