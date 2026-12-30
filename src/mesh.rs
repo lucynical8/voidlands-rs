@@ -95,12 +95,8 @@ impl MeshData {
 
         #[rustfmt::skip]
         self.indices.extend([
-            index,
-            index + 1,
-            index + 2,
-            index,
-            index + 2,
-            index + 3,
+            index, index + 1, index + 2,
+            index, index + 2, index + 3,
         ]);
     }
 
