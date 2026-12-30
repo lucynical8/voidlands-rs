@@ -45,9 +45,29 @@ fn setup(
 
     let mut chunk = Chunk::new();
 
-    for y in 0..4 {
+    for y in 0..16 {
         for z in 0..16 {
             for x in 0..16 {
+                let dx = x as i32 - 8;
+                let dy = y as i32 - 7;
+                let dz = z as i32 - 8;
+
+                let cavern = dx * dx + dy * dy + dz * dz <= 53;
+                let front_tunnel = dz < 0 && dx * dx + dy * dy <= 6;
+                let side_tunnel = dx > 0 && (dy + 2).pow(2) + (dz - 2).pow(2) <= 5;
+                let skylight = dy > 0 && (dx - 2).pow(2) + (dz + 2).pow(2) <= 9;
+                let pit = dy < 0 && dx * dx + dz * dz <= 12;
+
+                let bridge = dy == -3 && dx.abs() <= 1;
+                let column = (dx + 4).pow(2) + (dz + 2).pow(2) <= 2 + dy * dy / 4;
+
+                if (cavern || front_tunnel || side_tunnel || skylight || pit)
+                    && !bridge
+                    && !column
+                {
+                    continue;
+                }
+
                 chunk.set_block(x, y, z, Block::Dirt);
             }
         }
