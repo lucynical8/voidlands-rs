@@ -1,10 +1,7 @@
-#[derive(Default, Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 #[rustfmt::skip]
 pub enum Block {
-    #[default]
-    Air, Dirt,
-    Grass,
-    Stone,
+    Air, Dirt, Grass, Stone,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
