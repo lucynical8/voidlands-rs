@@ -6,13 +6,11 @@ use crate::block::Block;
 use crate::chunk::Chunk;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[rustfmt::skip]
 pub enum Face {
-    Front,
-    Back,
-    Left,
-    Right,
-    Top,
-    Bottom,
+    Front, Back,
+    Left, Right,
+    Top, Bottom,
 }
 
 impl Face {
