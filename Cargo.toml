@@ -4,4 +4,4 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
-bevy = {version = "0.20.1", features = ["bevy_dev_tools", "render_dev_tools"]}
+bevy = {version = "0.20", features = ["bevy_dev_tools", "render_dev_tools"]}
