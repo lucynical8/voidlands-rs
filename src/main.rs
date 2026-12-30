@@ -12,11 +12,11 @@ use bevy::prelude::*;
 use bevy::dev_tools::fps_overlay::{FpsOverlayConfig, FpsOverlayPlugin};
 
 fn main() {
-    let fps_config = FpsOverlayConfig::default();
-
     App::new()
         .add_plugins(DefaultPlugins.set(ImagePlugin::default_nearest()))
-        .add_plugins(FpsOverlayPlugin { config: fps_config })
+        .add_plugins(FpsOverlayPlugin {
+            config: FpsOverlayConfig::default(),
+        })
         .add_systems(Update, (handle_cursor, rotate_camera, move_camera).chain())
         .add_systems(Startup, setup)
         .run();
