@@ -4,14 +4,6 @@ pub enum Block {
     Air, Dirt, Grass, Stone,
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum BlockTexture {
-    Dirt,
-    GrassTop,
-    GrassSide,
-    Stone,
-}
-
 impl Block {
     pub fn is_solid(self) -> bool {
         match self {
@@ -30,4 +22,12 @@ impl Block {
             Block::Stone => false,
         }
     }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum BlockTexture {
+    Dirt,
+    GrassTop,
+    GrassSide,
+    Stone,
 }
