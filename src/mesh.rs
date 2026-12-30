@@ -14,14 +14,12 @@ pub enum Face {
 }
 
 impl Face {
+    #[rustfmt::skip]
     pub fn normal(self) -> Vec3 {
         match self {
-            Face::Front => Vec3::Z,
-            Face::Back => Vec3::NEG_Z,
-            Face::Left => Vec3::NEG_X,
-            Face::Right => Vec3::X,
-            Face::Top => Vec3::Y,
-            Face::Bottom => Vec3::NEG_Y,
+            Face::Front => Vec3::Z, Face::Back => Vec3::NEG_Z,
+            Face::Left => Vec3::NEG_X, Face::Right => Vec3::X,
+            Face::Top => Vec3::Y, Face::Bottom => Vec3::NEG_Y,
         }
     }
 
