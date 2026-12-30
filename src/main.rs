@@ -37,6 +37,11 @@ fn setup(
         }),
     ));
 
+    let dirt = materials.add(StandardMaterial {
+        base_color_texture: Some(asset_server.load("textures/blocks/dirt.png")),
+        ..default()
+    });
+
     let mut chunk = Chunk::new();
 
     for y in 0..4 {
@@ -46,11 +51,6 @@ fn setup(
             }
         }
     }
-
-    let dirt = materials.add(StandardMaterial {
-        base_color_texture: Some(asset_server.load("textures/blocks/dirt.png")),
-        ..default()
-    });
 
     let mesh = mesh::create_chunk_mesh(&chunk);
 
