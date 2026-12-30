@@ -30,11 +30,11 @@ fn setup(
 ) {
     commands.spawn((
         Camera3d::default(),
+        Transform::from_xyz(0.0, 3.0, 0.0),
         Projection::Perspective(PerspectiveProjection {
             fov: 1.345,
             ..default()
         }),
-        Transform::from_xyz(0.0, 3.0, 0.0),
     ));
 
     let mut chunk = Chunk::new();
