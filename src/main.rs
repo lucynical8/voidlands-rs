@@ -45,8 +45,8 @@ fn setup(
     let mut chunk = Chunk::new();
 
     for y in 0..4 {
-        for x in 0..16 {
-            for z in 0..16 {
+        for z in 0..16 {
+            for x in 0..16 {
                 chunk.set_block(x, y, z, Block::Dirt);
             }
         }
