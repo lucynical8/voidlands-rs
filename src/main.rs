@@ -13,6 +13,7 @@ use bevy::dev_tools::fps_overlay::{FpsOverlayConfig, FpsOverlayPlugin};
 
 fn main() {
     App::new()
+        .insert_resource(ClearColor(Color::srgb(0.45, 0.65, 0.85)))
         .add_plugins(DefaultPlugins.set(ImagePlugin::default_nearest()))
         .add_plugins(FpsOverlayPlugin {
             config: FpsOverlayConfig::default(),
@@ -60,7 +61,14 @@ fn setup(
         Transform::from_xyz(-8.0, -4.0, -8.0),
     ));
 
-    commands.spawn((PointLight::default(), Transform::from_xyz(4.0, 8.0, 2.0)));
+    commands.spawn((
+        DirectionalLight {
+            illuminance: 10000.0,
+            shadow_maps_enabled: true,
+            ..default()
+        },
+        Transform::from_xyz(4.0, 8.0, 2.0).looking_at(Vec3::ZERO, Vec3::Y),
+    ));
 }
 
 use bevy::input::mouse::AccumulatedMouseMotion;
