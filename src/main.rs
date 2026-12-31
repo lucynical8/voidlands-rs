@@ -61,9 +61,7 @@ fn setup(
                 let bridge = dy == -3 && dx.abs() <= 1;
                 let column = (dx + 4).pow(2) + (dz + 2).pow(2) <= 2 + dy * dy / 4;
 
-                if (cavern || front_tunnel || side_tunnel || skylight || pit)
-                    && !bridge
-                    && !column
+                if (cavern || front_tunnel || side_tunnel || skylight || pit) && !bridge && !column
                 {
                     continue;
                 }
