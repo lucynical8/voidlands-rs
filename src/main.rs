@@ -28,7 +28,7 @@ fn setup(
     mut commands: Commands,
     mut meshes: ResMut<Assets<Mesh>>,
     mut materials: ResMut<Assets<StandardMaterial>>,
-    asset_server: Res<AssetServer>,
+    mut images: ResMut<Assets<Image>>,
 ) {
     commands.spawn((
         Camera3d::default(),
@@ -39,8 +39,10 @@ fn setup(
         }),
     ));
 
-    let dirt_material = materials.add(StandardMaterial {
-        base_color_texture: Some(asset_server.load("textures/blocks/dirt.png")),
+    let atlas = images.add(atlas::create_atlas());
+
+    let block_material = materials.add(StandardMaterial {
+        base_color_texture: Some(atlas),
         ..default()
     });
 
@@ -67,7 +69,14 @@ fn setup(
                     continue;
                 }
 
-                chunk.set_block(x, y, z, Block::Dirt);
+                let block = match y {
+                    0..=2 => Block::Stone,
+                    3 => Block::Dirt,
+                    4 => Block::Grass,
+                    _ => Block::Stone,
+                };
+
+                chunk.set_block(x, y, z, block);
             }
         }
     }
@@ -76,7 +85,7 @@ fn setup(
 
     commands.spawn((
         Mesh3d(meshes.add(mesh)),
-        MeshMaterial3d(dirt_material),
+        MeshMaterial3d(block_material),
         Transform::from_xyz(-8.0, -4.0, -8.0),
     ));
 

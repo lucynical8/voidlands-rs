@@ -65,7 +65,7 @@ impl BlockTexture {
     }
 
     pub fn uvs(self) -> [[f32; 2]; 4] {
-        let atlas_size: usize = 1;
+        let atlas_size = Self::atlas_size();
 
         let index = self.index();
 
