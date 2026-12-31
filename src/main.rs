@@ -1,5 +1,6 @@
 #![allow(dead_code)]
 
+mod atlas;
 mod block;
 mod chunk;
 mod mesh;
