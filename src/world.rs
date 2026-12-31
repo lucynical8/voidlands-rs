@@ -78,4 +78,20 @@ mod tests {
 
         assert_eq!(chunk_to_world(chunk) + local, position);
     }
+
+    #[test]
+    fn world_block_access() {
+        let mut world = VoxelWorld::default();
+
+        let mut chunk = Chunk::new();
+        chunk.set_block(15, 5, 3, Block::Stone);
+
+        world.insert_chunk(IVec3::new(-1, 0, 0), chunk);
+
+        assert_eq!(world.get_block(IVec3::new(-1, 5, 3)), Some(Block::Stone));
+
+        assert_eq!(world.get_block(IVec3::new(-2, 5, 3)), Some(Block::Air));
+
+        assert_eq!(world.get_block(IVec3::ZERO), None);
+    }
 }
