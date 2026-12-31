@@ -4,6 +4,7 @@ mod atlas;
 mod block;
 mod chunk;
 mod mesh;
+mod world;
 
 use block::Block;
 use chunk::Chunk;
