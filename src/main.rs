@@ -62,8 +62,7 @@ fn setup(
     for z in -chunk_radius..=chunk_radius {
         for x in -chunk_radius..=chunk_radius {
             let position = IVec3::new(x, 0, z);
-            let chunk = world.get_chunk(position).unwrap();
-            let mesh = bmesh::create_chunk_mesh(chunk);
+            let mesh = bmesh::create_chunk_mesh(&world, position);
             let translation = world::chunk_to_world(position).as_vec3();
 
             commands.spawn((
