@@ -5,4 +5,5 @@ edition = "2024"
 
 [dependencies]
 bevy = {version = "0.20", features = ["bevy_dev_tools", "render_dev_tools"]}
-image = {version = "0.25.10", default-features = false, features = ["png"]}
+image = {version = "0.25", default-features = false, features = ["png"]}
+noise = "0.9"
