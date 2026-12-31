@@ -48,6 +48,13 @@ pub enum BlockTexture {
 }
 
 impl BlockTexture {
+    pub const ALL: [Self; 4] = [Self::Dirt, Self::GrassTop, Self::GrassSide, Self::Stone];
+
+    pub fn atlas_size() -> usize {
+        let count = Self::ALL.len();
+        (count as f32).sqrt().ceil() as usize
+    }
+
     pub fn index(self) -> usize {
         match self {
             BlockTexture::Dirt => 0,
@@ -68,5 +75,14 @@ impl BlockTexture {
         let v = (index / atlas_size) as f32 * size;
 
         [[u, v + size], [u + size, v + size], [u + size, v], [u, v]]
+    }
+
+    pub fn path(self) -> &'static str {
+        match self {
+            BlockTexture::Dirt => "textures/blocks/dirt.png",
+            BlockTexture::GrassTop => "textures/blocks/grass_top.png",
+            BlockTexture::GrassSide => "textures/blocks/grass_side.png",
+            BlockTexture::Stone => "textures/blocks/stone.png",
+        }
     }
 }
