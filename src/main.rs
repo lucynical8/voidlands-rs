@@ -2,8 +2,8 @@
 
 mod atlas;
 mod block;
-mod chunk;
 mod bmesh;
+mod chunk;
 mod world;
 
 use block::Block;
