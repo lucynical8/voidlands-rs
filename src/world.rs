@@ -1,5 +1,42 @@
 use bevy::prelude::*;
 
+use std::collections::HashMap;
+
+use crate::block::Block;
+use crate::chunk::Chunk;
+
+#[derive(Resource, Default)]
+pub struct VoxelWorld {
+    chunks: HashMap<IVec3, Chunk>,
+}
+
+impl VoxelWorld {
+    pub fn insert_chunk(&mut self, position: IVec3, chunk: Chunk) {
+        self.chunks.insert(position, chunk);
+    }
+
+    pub fn get_chunk(&self, position: IVec3) -> Option<&Chunk> {
+        self.chunks.get(&position)
+    }
+
+    pub fn get_chunk_mut(&mut self, position: IVec3) -> Option<&mut Chunk> {
+        self.chunks.get_mut(&position)
+    }
+
+    pub fn remove_chunk(&mut self, position: IVec3) -> Option<Chunk> {
+        self.chunks.remove(&position)
+    }
+
+    pub fn get_block(&self, position: IVec3) -> Option<Block> {
+        let chunk_position = world_to_chunk(position);
+        let local = world_to_local(position);
+
+        let chunk = self.get_chunk(chunk_position)?;
+
+        Some(chunk.get_block(local.x as usize, local.y as usize, local.z as usize))
+    }
+}
+
 pub fn world_to_chunk(position: IVec3) -> IVec3 {
     position.div_euclid(IVec3::splat(16))
 }
