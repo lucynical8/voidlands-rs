@@ -7,9 +7,6 @@ mod chunk;
 mod terra;
 mod world;
 
-use block::Block;
-use chunk::Chunk;
-
 use world::VoxelWorld;
 
 use bevy::prelude::*;
@@ -52,50 +49,35 @@ fn setup(
         ..default()
     });
 
-    let mut chunk = Chunk::new();
+    let chunk_radius: i32 = 1;
 
-    for y in 0..16 {
-        for z in 0..16 {
-            for x in 0..16 {
-                let dx = x as i32 - 8;
-                let dy = y as i32 - 7;
-                let dz = z as i32 - 8;
+    for z in -chunk_radius..=chunk_radius {
+        for x in -chunk_radius..=chunk_radius {
+            let position = IVec3::new(x, 0, z);
 
-                let cavern = dx * dx + dy * dy + dz * dz <= 53;
-                let front_tunnel = dz < 0 && dx * dx + dy * dy <= 6;
-                let side_tunnel = dx > 0 && (dy + 2).pow(2) + (dz - 2).pow(2) <= 5;
-                let skylight = dy > 0 && (dx - 2).pow(2) + (dz + 2).pow(2) <= 9;
-                let pit = dy < 0 && dx * dx + dz * dz <= 12;
+            let chunk = terra::generate_chunk();
 
-                let bridge = dy == -3 && dx.abs() <= 1;
-                let column = (dx + 4).pow(2) + (dz + 2).pow(2) <= 2 + dy * dy / 4;
-
-                if (cavern || front_tunnel || side_tunnel || skylight || pit) && !bridge && !column
-                {
-                    continue;
-                }
-
-                let block = match y {
-                    0..=2 => Block::Stone,
-                    3 => Block::Dirt,
-                    4 => Block::Grass,
-                    _ => Block::Stone,
-                };
-
-                chunk.set_block(x, y, z, block);
-            }
+            world.insert_chunk(position, chunk);
         }
     }
 
-    let mesh = bmesh::create_chunk_mesh(&chunk);
+    for z in -chunk_radius..=chunk_radius {
+        for x in -chunk_radius..=chunk_radius {
+            let position = IVec3::new(x, 0, z);
 
-    world.insert_chunk(IVec3::ZERO, chunk);
+            let chunk = world.get_chunk(position).unwrap();
 
-    commands.spawn((
-        Mesh3d(meshes.add(mesh)),
-        MeshMaterial3d(block_material),
-        Transform::default(),
-    ));
+            let mesh = bmesh::create_chunk_mesh(chunk);
+
+            let translation = world::chunk_to_world(position).as_vec3();
+
+            commands.spawn((
+                Mesh3d(meshes.add(mesh)),
+                MeshMaterial3d(block_material.clone()),
+                Transform::from_translation(translation),
+            ));
+        }
+    }
 
     commands.spawn((
         DirectionalLight {
