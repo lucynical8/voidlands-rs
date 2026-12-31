@@ -1,4 +1,4 @@
-use crate::mesh::Face;
+use crate::bmesh::Face;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 #[rustfmt::skip]

@@ -3,7 +3,7 @@
 mod atlas;
 mod block;
 mod chunk;
-mod mesh;
+mod bmesh;
 mod world;
 
 use block::Block;
@@ -82,7 +82,7 @@ fn setup(
         }
     }
 
-    let mesh = mesh::create_chunk_mesh(&chunk);
+    let mesh = bmesh::create_chunk_mesh(&chunk);
 
     commands.spawn((
         Mesh3d(meshes.add(mesh)),
