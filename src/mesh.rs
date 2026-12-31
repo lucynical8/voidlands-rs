@@ -75,7 +75,7 @@ pub struct MeshData {
 }
 
 impl MeshData {
-    pub fn add_face(&mut self, position: Vec3, face: Face) {
+    pub fn add_face(&mut self, position: Vec3, face: Face, block: Block) {
         let index = self.positions.len() as u32;
 
         for vertex in face.vertices() {
@@ -85,13 +85,7 @@ impl MeshData {
             self.normals.push(face.normal().to_array());
         }
 
-        #[rustfmt::skip]
-        self.uvs.extend([
-            [0.0, 1.0],
-            [1.0, 1.0],
-            [1.0, 0.0],
-            [0.0, 0.0],
-        ]);
+        self.uvs.extend(block.texture(face).uvs());
 
         #[rustfmt::skip]
         self.indices.extend([
@@ -126,22 +120,22 @@ pub fn create_chunk_mesh(chunk: &Chunk) -> Mesh {
                 let position = Vec3::new(x as f32, y as f32, z as f32);
 
                 if z == 15 || chunk.get_block(x, y, z + 1).is_trans() {
-                    data.add_face(position, Face::Front);
+                    data.add_face(position, Face::Front, block);
                 }
                 if z == 0 || chunk.get_block(x, y, z - 1).is_trans() {
-                    data.add_face(position, Face::Back);
+                    data.add_face(position, Face::Back, block);
                 }
                 if x == 0 || chunk.get_block(x - 1, y, z).is_trans() {
-                    data.add_face(position, Face::Left);
+                    data.add_face(position, Face::Left, block);
                 }
                 if x == 15 || chunk.get_block(x + 1, y, z).is_trans() {
-                    data.add_face(position, Face::Right);
+                    data.add_face(position, Face::Right, block);
                 }
                 if y == 15 || chunk.get_block(x, y + 1, z).is_trans() {
-                    data.add_face(position, Face::Top);
+                    data.add_face(position, Face::Top, block);
                 }
                 if y == 0 || chunk.get_block(x, y - 1, z).is_trans() {
-                    data.add_face(position, Face::Bottom);
+                    data.add_face(position, Face::Bottom, block);
                 }
             }
         }
