@@ -46,3 +46,14 @@ pub enum BlockTexture {
     GrassSide,
     Stone,
 }
+
+impl BlockTexture {
+    pub fn index(self) -> usize {
+        match self {
+            BlockTexture::Dirt => 0,
+            BlockTexture::GrassTop => 1,
+            BlockTexture::GrassSide => 2,
+            BlockTexture::Stone => 3,
+        }
+    }
+}
