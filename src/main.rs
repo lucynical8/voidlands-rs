@@ -9,12 +9,15 @@ mod world;
 use block::Block;
 use chunk::Chunk;
 
+use world::VoxelWorld;
+
 use bevy::prelude::*;
 
 use bevy::dev_tools::fps_overlay::{FpsOverlayConfig, FpsOverlayPlugin};
 
 fn main() {
     App::new()
+        .init_resource::<VoxelWorld>()
         .insert_resource(ClearColor(Color::srgb(0.45, 0.65, 0.85)))
         .add_plugins(DefaultPlugins.set(ImagePlugin::default_nearest()))
         .add_plugins(FpsOverlayPlugin {
@@ -30,10 +33,11 @@ fn setup(
     mut meshes: ResMut<Assets<Mesh>>,
     mut materials: ResMut<Assets<StandardMaterial>>,
     mut images: ResMut<Assets<Image>>,
+    mut world: ResMut<VoxelWorld>,
 ) {
     commands.spawn((
         Camera3d::default(),
-        Transform::from_xyz(0.0, 3.0, 0.0),
+        Transform::from_xyz(8.0, 7.0, 8.0),
         Projection::Perspective(PerspectiveProjection {
             fov: 1.345,
             ..default()
@@ -84,10 +88,12 @@ fn setup(
 
     let mesh = bmesh::create_chunk_mesh(&chunk);
 
+    world.insert_chunk(IVec3::ZERO, chunk);
+
     commands.spawn((
         Mesh3d(meshes.add(mesh)),
         MeshMaterial3d(block_material),
-        Transform::from_xyz(-8.0, -4.0, -8.0),
+        Transform::default(),
     ));
 
     commands.spawn((
