@@ -62,7 +62,7 @@ impl BlockTexture {
 
         let index = self.index();
 
-        let size = 0.5;
+        let size = 1.0 / atlas_size as f32;
 
         let u = (index % atlas_size) as f32 * size;
         let v = (index / atlas_size) as f32 * size;
