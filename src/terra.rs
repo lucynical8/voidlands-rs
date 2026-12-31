@@ -1,43 +1,56 @@
 use crate::block::Block;
 use crate::chunk::Chunk;
 
-pub fn generate_chunk() -> Chunk {
-    let mut chunk = Chunk::new();
+use crate::world::chunk_to_world;
 
-    for y in 0..16 {
-        for z in 0..16 {
-            for x in 0..16 {
-                let dx = x as i32 - 8;
-                let dy = y as i32 - 7;
-                let dz = z as i32 - 8;
+use bevy::prelude::*;
 
-                let cavern = dx * dx + dy * dy + dz * dz <= 53;
+use noise::{NoiseFn, Perlin};
 
-                let tunnel_z = dx * dx + dy * dy <= 6;
-                let tunnel_x = (dy + 2).pow(2) + (dz - 2).pow(2) <= 5;
+pub struct TerrainGenerator {
+    noise: Perlin,
+}
 
-                let skylight = dy > 0 && (dx - 2).pow(2) + (dz + 2).pow(2) <= 9;
-                let pit = dy < 0 && dx * dx + dz * dz <= 12;
-
-                let bridge = dy == -3 && dx.abs() <= 1;
-                let column = (dx + 4).pow(2) + (dz + 2).pow(2) <= 2 + dy * dy / 4;
-
-                let open = cavern || tunnel_z || tunnel_x || skylight || pit;
-
-                if open && !bridge && !column {
-                    continue;
-                }
-
-                let block = match y {
-                    0..=2 => Block::Stone,
-                    3 => Block::Dirt,
-                    4 => Block::Grass,
-                    _ => Block::Stone,
-                };
-
-                chunk.set_block(x, y, z, block);
-            }
+impl TerrainGenerator {
+    pub fn new(seed: u32) -> Self {
+        Self {
+            noise: Perlin::new(seed),
         }
     }
-    chunk
+
+    pub fn generate_chunk(&self, position: IVec3) -> Chunk {
+        let mut chunk = Chunk::new();
+        let origin = chunk_to_world(position);
+
+        for y in 0..16 {
+            for z in 0..16 {
+                for x in 0..16 {
+                    let local = IVec3::new(x as i32, y as i32, z as i32);
+                    let world = origin + local;
+
+                    let block = self.generate_block(world);
+
+                    chunk.set_block(x, y, z, block);
+                }
+            }
+        }
+        chunk
+    }
+
+    fn generate_block(&self, position: IVec3) -> Block {
+        let frequency = 0.065;
+        let threshold = 0.0;
+
+        let density = self.noise.get([
+            position.x as f64 * frequency,
+            position.y as f64 * frequency,
+            position.z as f64 * frequency,
+        ]);
+
+        if density > threshold {
+            Block::Stone
+        } else {
+            Block::Air
+        }
+    }
 }

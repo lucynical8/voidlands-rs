@@ -9,6 +9,8 @@ mod world;
 
 use world::VoxelWorld;
 
+use terra::TerrainGenerator;
+
 use bevy::prelude::*;
 
 use bevy::dev_tools::fps_overlay::{FpsOverlayConfig, FpsOverlayPlugin};
@@ -33,14 +35,23 @@ fn setup(
     mut images: ResMut<Assets<Image>>,
     mut world: ResMut<VoxelWorld>,
 ) {
-    commands.spawn((
-        Camera3d::default(),
-        Transform::from_xyz(8.0, 7.0, 8.0),
-        Projection::Perspective(PerspectiveProjection {
-            fov: 1.345,
-            ..default()
-        }),
-    ));
+    commands
+        .spawn((
+            Camera3d::default(),
+            Transform::from_xyz(8.0, 7.0, 8.0),
+            Projection::Perspective(PerspectiveProjection {
+                fov: 1.345,
+                ..default()
+            }),
+        ))
+        .with_child((
+            PointLight {
+                intensity: 50000.0,
+                range: 25.0,
+                ..default()
+            },
+            Transform::default(),
+        ));
 
     let atlas = images.add(atlas::create_atlas());
 
@@ -49,38 +60,36 @@ fn setup(
         ..default()
     });
 
+    let generator = TerrainGenerator::new(12345);
+
     let chunk_radius: i32 = 1;
 
-    for z in -chunk_radius..=chunk_radius {
-        for x in -chunk_radius..=chunk_radius {
-            let position = IVec3::new(x, 0, z);
-            let chunk = terra::generate_chunk();
-            world.insert_chunk(position, chunk);
+    for y in -chunk_radius..=chunk_radius {
+        for z in -chunk_radius..=chunk_radius {
+            for x in -chunk_radius..=chunk_radius {
+                let position = IVec3::new(x, y, z);
+                let chunk = generator.generate_chunk(position);
+                world.insert_chunk(position, chunk);
+            }
         }
     }
 
-    for z in -chunk_radius..=chunk_radius {
-        for x in -chunk_radius..=chunk_radius {
-            let position = IVec3::new(x, 0, z);
-            let mesh = bmesh::create_chunk_mesh(&world, position);
-            let translation = world::chunk_to_world(position).as_vec3();
+    for y in -chunk_radius..=chunk_radius {
+        for z in -chunk_radius..=chunk_radius {
+            for x in -chunk_radius..=chunk_radius {
+                let position = IVec3::new(x, y, z);
 
-            commands.spawn((
-                Mesh3d(meshes.add(mesh)),
-                MeshMaterial3d(block_material.clone()),
-                Transform::from_translation(translation),
-            ));
+                let mesh = bmesh::create_chunk_mesh(&world, position);
+                let translation = world::chunk_to_world(position).as_vec3();
+
+                commands.spawn((
+                    Mesh3d(meshes.add(mesh)),
+                    MeshMaterial3d(block_material.clone()),
+                    Transform::from_translation(translation),
+                ));
+            }
         }
     }
-
-    commands.spawn((
-        DirectionalLight {
-            illuminance: 10000.0,
-            shadow_maps_enabled: true,
-            ..default()
-        },
-        Transform::from_xyz(4.0, 8.0, 2.0).looking_at(Vec3::ZERO, Vec3::Y),
-    ));
 }
 
 use bevy::input::mouse::AccumulatedMouseMotion;
