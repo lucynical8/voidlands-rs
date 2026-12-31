@@ -58,12 +58,14 @@ impl BlockTexture {
     }
 
     pub fn uvs(self) -> [[f32; 2]; 4] {
+        let atlas_size: usize = 1;
+
         let index = self.index();
 
         let size = 0.5;
 
-        let u = (index % 2) as f32 * size;
-        let v = (index / 2) as f32 * size;
+        let u = (index % atlas_size) as f32 * size;
+        let v = (index / atlas_size) as f32 * size;
 
         [[u, v + size], [u + size, v + size], [u + size, v], [u, v]]
     }
