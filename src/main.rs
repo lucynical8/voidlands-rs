@@ -23,7 +23,10 @@ fn main() {
         .add_plugins(FpsOverlayPlugin {
             config: FpsOverlayConfig::default(),
         })
-        .add_systems(Update, (handle_cursor, rotate_camera, move_camera).chain())
+        .add_systems(
+            Update,
+            (handle_cursor, rotate_camera, move_camera, track_chunk).chain(),
+        )
         .add_systems(Startup, setup)
         .run();
 }
@@ -172,4 +175,17 @@ fn move_camera(
     }
 
     transform.translation += direction.normalize() * time.delta_secs() * 5.0;
+}
+
+fn track_chunk(camera: Single<&Transform, With<Camera3d>>, mut previous: Local<Option<IVec3>>) {
+    let block = world::position_to_block(camera.translation);
+    let chunk = world::world_to_chunk(block);
+
+    if *previous == Some(chunk) {
+        return;
+    }
+
+    *previous = Some(chunk);
+
+    println!("current chunk: {:?}", chunk);
 }

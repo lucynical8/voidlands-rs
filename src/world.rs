@@ -37,6 +37,10 @@ impl VoxelWorld {
     }
 }
 
+pub fn position_to_block(position: Vec3) -> IVec3 {
+    (position + Vec3::splat(0.5)).floor().as_ivec3()
+}
+
 pub fn world_to_chunk(position: IVec3) -> IVec3 {
     position.div_euclid(IVec3::splat(16))
 }
@@ -93,5 +97,20 @@ mod tests {
         assert_eq!(world.get_block(IVec3::new(-2, 5, 3)), Some(Block::Air));
 
         assert_eq!(world.get_block(IVec3::ZERO), None);
+    }
+
+    #[test]
+    fn position_to_block_boundaries() {
+        assert_eq!(
+            position_to_block(Vec3::new(-0.6, 0.0, 0.0)),
+            IVec3::new(-1, 0, 0)
+        );
+
+        assert_eq!(position_to_block(Vec3::new(-0.4, 0.0, 0.0)), IVec3::ZERO);
+
+        assert_eq!(
+            position_to_block(Vec3::new(15.5, 0.0, 0.0)),
+            IVec3::new(16, 0, 0)
+        );
     }
 }
